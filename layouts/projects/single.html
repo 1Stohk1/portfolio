@@ -1,61 +1,145 @@
 {{ define "main" }}
+<article id="top" class="project-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/projects/">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
 
-<article class="project-single">
-    <header class="project-header">
-        <h1>{{ .Title }}</h1>
-        <div class="project-meta">
-            {{ if .Params.live_url }}
-            <a href="{{ .Params.live_url }}" target="_blank" rel="noopener" class="btn btn-sm">Live Demo</a>
-            {{ end }}
-            {{ if .Params.github_repo_url }}
-            <a href="{{ .Params.github_repo_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline">GitHub
-                Repo</a>
-            {{ end }}
-        </div>
+    <header class="project-hero hero-boot" style="--boot-delay: 0.06s">
+      <div class="project-hero__top">
+        <span class="spec-code">CASE STUDY // {{ (.Params.category | default "ENGINEERING") | upper }}</span>
+        {{ with .Params.year }}<span class="meta-pill">{{ . }}</span>{{ end }}
+        {{ with .Params.impact }}<span class="meta-pill meta-pill--accent">{{ . }}</span>{{ end }}
+      </div>
 
-        <div class="tech-stack">
-            <strong>Tech Stack:</strong>
-            {{ range .Params.tech_stack }}
-            <span class="badge">{{ . }}</span>
-            {{ end }}
+      <h1 class="project-hero__title">{{ .Title }}</h1>
+      {{ with .Description }}
+      <p class="project-hero__desc">{{ . }}</p>
+      {{ end }}
+
+      <div class="project-hero__footer">
+        <ul class="chip-list" aria-label="Technology stack">
+          {{ range .Params.tech_stack }}
+          <li class="chip">{{ . }}</li>
+          {{ end }}
+        </ul>
+
+        {{ if or .Params.live_url .Params.github_repo_url }}
+        <div class="project-hero__links">
+          {{ with .Params.live_url }}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Live Demo &nearr;</a>
+          {{ end }}
+          {{ with .Params.github_repo_url }}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">GitHub Repo &nearr;</a>
+          {{ end }}
         </div>
+        {{ end }}
+      </div>
     </header>
 
     {{ with .Params.featured_image }}
-    <figure class="project-hero-image">
-        <img src="{{ . }}" alt="{{ $.Title }} showcase">
+    <figure class="project-featured-media build-module" data-build="module">
+      <img src="{{ . | relURL }}" alt="{{ $.Title }} showcase">
     </figure>
     {{ end }}
 
-    <section class="star-method">
-        <h2>Case Study: The S.T.A.R. Approach</h2>
-        <div class="star-grid">
-            <div class="star-item">
-                <h3>Situation</h3>
-                <p>{{ .Params.star.situation }}</p>
-            </div>
-            <div class="star-item">
-                <h3>Task</h3>
-                <p>{{ .Params.star.task }}</p>
-            </div>
-            <div class="star-item full-width">
-                <h3>Action</h3>
-                <p>{{ .Params.star.action }}</p>
-            </div>
-            <div class="star-item full-width highlight">
-                <h3>Result</h3>
-                <p>{{ .Params.star.result }}</p>
-            </div>
+    {{ with .Params.star }}
+    <section class="case-section" aria-labelledby="star-heading">
+      <header class="stage-header" data-build="header">
+        <div class="stage-header__top">
+          <span class="stage-tag">S.T.A.R. // ARCHITECTURE BRIEF</span>
+          <span class="stage-meter" data-stage-status>STANDBY</span>
         </div>
+        <h2 id="star-heading" class="stage-title">Case study breakdown</h2>
+        <div class="stage-rule" aria-hidden="true"><span class="stage-rule__fill"></span></div>
+      </header>
+
+      <div class="star-blueprint-grid">
+        <div class="build-module star-card" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span><span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span><span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
+          </div>
+          <div class="module-chrome">
+            <span class="module-code">01 // SITUATION</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+          <div class="module-body"><p>{{ .situation }}</p></div>
+        </div>
+
+        <div class="build-module star-card" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span><span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span><span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
+          </div>
+          <div class="module-chrome">
+            <span class="module-code">02 // TASK</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+          <div class="module-body"><p>{{ .task }}</p></div>
+        </div>
+
+        <div class="build-module star-card star-card--wide" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span><span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span><span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
+          </div>
+          <div class="module-chrome">
+            <span class="module-code">03 // ACTION</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+          <div class="module-body"><p>{{ .action }}</p></div>
+        </div>
+
+        <div class="build-module star-card star-card--wide star-card--highlight" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span><span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span><span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
+          </div>
+          <div class="module-chrome">
+            <span class="module-code">04 // RESULT</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+          <div class="module-body"><p>{{ .result }}</p></div>
+        </div>
+      </div>
+    </section>
+    {{ end }}
+
+    <section class="case-section">
+      <div class="build-module prose-card" data-build="module">
+        <div class="module-frame" aria-hidden="true">
+          <span class="edge edge--top"></span><span class="edge edge--right"></span>
+          <span class="edge edge--bottom"></span><span class="edge edge--left"></span>
+          <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
+          <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
+        </div>
+        <div class="module-chrome">
+          <span class="module-code">SPEC // TECHNICAL_NOTES</span>
+          <span class="module-badge" data-module-status>DRAFTING</span>
+        </div>
+        <div class="module-body rich-prose">
+          {{ .Content }}
+        </div>
+      </div>
     </section>
 
-    <div class="project-content">
-        {{ .Content }}
-    </div>
-
-    <nav class="project-nav">
-        <a href="/projects/">&larr; Back to Projects</a>
+    <nav class="project-nav" aria-label="Project navigation">
+      <a href="/projects/" class="btn btn--outline btn--sm">&larr; All Projects</a>
+      <a href="/#contact" class="btn btn--primary btn--sm">Discuss This Project &rarr;</a>
     </nav>
+  </div>
 </article>
-
 {{ end }}

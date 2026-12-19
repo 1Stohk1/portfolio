@@ -1,98 +1,759 @@
 {{ define "main" }}
+<div id="top" class="portfolio-canvas">
 
-{{/* --- HERO SECTION --- */}}
-<section class="hero" aria-label="Introduzione">
+  {{/* ================================================================
+       STAGE 01 — HERO // IDENTITY.INIT
+       ================================================================ */}}
+  <section id="hero" class="stage stage--hero" data-stage="hero" aria-label="Introduction">
     <div class="container">
-        {{ with .Site.Params.profile.image }}
-        <div class="hero__image-wrapper">
-            <img src="{{ . | relURL }}" alt="{{ $.Site.Params.profile.name }}" class="hero__image" width="150"
-                height="150">
-        </div>
-        {{ end }}
-        <span class="hero__greeting">Ciao, sono {{ .Site.Params.profile.name }}</span>
-        <h1 class="hero__title">{{ .Site.Params.profile.tagline }}</h1>
-
-        <div class="hero__bio">
-            {{/* Qui verrà iniettato il contenuto Markdown di content/_index.md (la tua bio scelta) */}}
-            {{ .Content }}
-        </div>
-
-        {{/* Sezione "Cosa sto studiando" - Condizionale */}}
-        {{ if .Site.Params.learning.active }}
-        <div class="current-learning">
-            <span class="current-learning__label">🚀 {{ .Site.Params.learning.label }}</span>
-            <span class="current-learning__tech">{{ .Site.Params.learning.tech }}</span>
-        </div>
-        {{ end }}
-
-        <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">Vedi i Progetti</a>
-            <a href="#contact" class="btn btn--outline">Contattami</a>
-        </div>
-    </div>
-</section>
-
-{{/* --- FEATURED PROJECTS SECTION --- */}}
-<section id="projects" class="section projects-section">
-    <div class="container">
-        <h2 class="section__title">Progetti Selezionati</h2>
-
-        <div class="projects-grid">
-            {{/* Loop sugli ultimi 3 progetti */}}
-            {{ $projects := where .Site.RegularPages "Section" "projects" }}
-            {{ range first 3 $projects }}
-            <article class="project-card">
-                <header class="project-card__header">
-                    <h3 class="project-card__title">
-                        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                    </h3>
-                    <div class="project-card__meta">
-                        {{/* Mostra i primi 3 elementi dello stack tecnologico */}}
-                        {{ range first 3 .Params.tech_stack }}
-                        <span class="tech-badge">{{ . }}</span>
-                        {{ end }}
-                    </div>
-                </header>
-
-                <div class="project-card__summary">
-                    <p>{{ .Summary | truncate 120 }}</p>
-                </div>
-
-                <footer class="project-card__footer">
-                    <a href="{{ .RelPermalink }}" class="link-arrow">Case Study (STAR) &rarr;</a>
-                </footer>
-            </article>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-boot" style="--boot-delay: 0.05s">
+            {{ if .Site.Params.profile.available_for_hire }}
+            <div class="status-pill">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              <span>{{ .Site.Params.profile.availability_text | default "Open to work" }}</span>
+            </div>
             {{ end }}
-        </div>
+            <span class="spec-code">MOD-01 // IDENTITY.INIT</span>
+          </div>
 
-        <div class="section__footer">
-            <a href="/projects/" class="btn btn--text">Vedi l'archivio completo</a>
-        </div>
-    </div>
-</section>
+          <h1 class="hero-title hero-boot" style="--boot-delay: 0.16s">
+            <span class="hero-title__eyebrow">{{ .Site.Params.profile.role }}</span>
+            <span class="hero-title__main">{{ .Site.Params.profile.tagline }}</span>
+          </h1>
 
-{{/* --- CONTACT SECTION --- */}}
-<section id="contact" class="section contact-section">
-    <div class="container">
-        <h2 class="section__title">Mettiamoci in contatto</h2>
-        <p class="contact-text">
-            {{ .Site.Params.contact.cta_text }}
-        </p>
-        <a href="mailto:{{ .Site.Params.contact.email }}" class="email-link">{{ .Site.Params.contact.email }}</a>
+          <p class="hero-lead hero-boot" style="--boot-delay: 0.28s">
+            I'm <strong>{{ .Site.Params.profile.name }}</strong> — an AI Engineer (M.Sc. Cum Laude, University of Pisa) and Full-Stack Developer designing clean, scalable software across machine learning, decentralized IPFS systems, and quantum computing.
+          </p>
 
-        <div class="social-links">
-            {{ range .Site.Params.social }}
-            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="{{ .name }}">
-                {{ $icon := resources.Get (printf "icons/%s.svg" .icon) }}
-                {{ if $icon }}
-                {{ $icon.Content | safeHTML }}
-                {{ else }}
-                {{ .name }}
-                {{ end }}
+          <div class="hero-actions hero-boot" style="--boot-delay: 0.38s">
+            <a href="#projects" class="btn btn--primary">
+              <span>Explore Case Studies</span>
+              <span class="btn__icon" aria-hidden="true">&darr;</span>
             </a>
-            {{ end }}
-        </div>
-    </div>
-</section>
+            <a href="#contact" class="btn btn--outline">
+              <span>Get in Touch</span>
+            </a>
+          </div>
 
+          <dl class="hero-specs hero-boot" style="--boot-delay: 0.48s">
+            <div class="hero-spec">
+              <dt>Degree</dt>
+              <dd>M.Sc. AI · Cum Laude</dd>
+            </div>
+            <div class="hero-spec">
+              <dt>Alma Mater</dt>
+              <dd>University of Pisa</dd>
+            </div>
+            <div class="hero-spec">
+              <dt>Focus</dt>
+              <dd>AI · Web3 · Quantum</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual hero-boot" style="--boot-delay: 0.22s">
+          <div class="portrait-blueprint" data-hero-frame>
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--tr" aria-hidden="true"></span>
+            <span class="corner corner--bl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+
+            <div class="portrait-blueprint__header">
+              <span>REF // CP-98</span>
+              <span class="portrait-blueprint__state">LOCKED</span>
+            </div>
+
+            {{ with .Site.Params.profile.image }}
+            <div class="portrait-blueprint__media">
+              <div class="portrait-blueprint__scan" aria-hidden="true"></div>
+              <img src="{{ . | relURL }}" alt="Portrait of {{ $.Site.Params.profile.name }}" width="320" height="320" class="portrait-blueprint__img" decoding="async" fetchpriority="high">
+            </div>
+            {{ end }}
+
+            <div class="portrait-blueprint__telemetry">
+              <div class="telemetry-row">
+                <span class="telemetry-row__key">LOC</span>
+                <span class="telemetry-row__val">{{ .Site.Params.profile.location }}</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-row__key">TRACK</span>
+                <span class="telemetry-row__val">{{ .Site.Params.learning.tech }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#core" class="scroll-prompt" aria-label="Scroll down to watch the portfolio construct itself">
+        <span class="scroll-prompt__line" aria-hidden="true">
+          <span class="scroll-prompt__pulse"></span>
+        </span>
+        <span class="scroll-prompt__text">SCROLL TO CONSTRUCT THE PAGE</span>
+      </a>
+    </div>
+  </section>
+
+  {{/* ================================================================
+       STAGE 02 — ENGINEERING CORE // PROFILE & CAPABILITIES
+       ================================================================ */}}
+  <section id="core" class="stage stage--core" data-stage="core" aria-labelledby="heading-core">
+    <div class="container">
+      <header class="stage-header" data-build="header">
+        <div class="stage-header__top">
+          <span class="stage-tag">02 // FOUNDATION</span>
+          <span class="stage-meter" data-stage-status>STANDBY</span>
+        </div>
+        <h2 id="heading-core" class="stage-title">Engineering profile &amp; technical foundation</h2>
+        <div class="stage-rule" aria-hidden="true">
+          <span class="stage-rule__fill"></span>
+        </div>
+      </header>
+
+      <div class="bento-grid">
+        {{/* Module 02.A — Bio & Philosophy */}}
+        <article class="build-module bento-card bento-card--bio" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span>
+            <span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span>
+            <span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span>
+            <span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span>
+            <span class="crosshair crosshair--br">+</span>
+          </div>
+
+          <div class="module-chrome">
+            <span class="module-code">MOD-02.A // BIO_ARCHITECT</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+
+          <div class="module-body">
+            <h3 class="card-heading">Research rigor meets production engineering</h3>
+            <div class="prose-bio">
+              {{ .Content }}
+            </div>
+            <div class="metric-strip">
+              <div class="metric-box">
+                <span class="metric-box__val">Cum Laude</span>
+                <span class="metric-box__lbl">M.Sc. in AI · UniPi</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-box__val">Full-Stack</span>
+                <span class="metric-box__lbl">Backend &amp; Edge UI</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-box__val">R&amp;D Driven</span>
+                <span class="metric-box__lbl">IPFS &amp; Quantum</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {{/* Module 02.B — Academic & Career Trajectory */}}
+        <article class="build-module bento-card bento-card--timeline" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span>
+            <span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span>
+            <span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span>
+            <span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span>
+            <span class="crosshair crosshair--br">+</span>
+          </div>
+
+          <div class="module-chrome">
+            <span class="module-code">MOD-02.B // TRAJECTORY</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+
+          <div class="module-body">
+            <h3 class="card-heading">From academia to frontier systems</h3>
+            <ol class="blueprint-timeline">
+              <li class="timeline-node">
+                <span class="timeline-node__marker" aria-hidden="true"></span>
+                <div class="timeline-node__content">
+                  <span class="timeline-node__tag">ACADEMIC FOUNDATION</span>
+                  <h4>M.Sc. Artificial Intelligence (Cum Laude)</h4>
+                  <p>University of Pisa — specialized in machine learning, neural architectures, and algorithmic optimization.</p>
+                </div>
+              </li>
+              <li class="timeline-node">
+                <span class="timeline-node__marker" aria-hidden="true"></span>
+                <div class="timeline-node__content">
+                  <span class="timeline-node__tag">SCIENTIFIC RESEARCH</span>
+                  <h4>Applied AI &amp; Algorithmic Exploration</h4>
+                  <p>Bridging theoretical models with reproducible experiments, benchmarks, and technical publications.</p>
+                </div>
+              </li>
+              <li class="timeline-node">
+                <span class="timeline-node__marker" aria-hidden="true"></span>
+                <div class="timeline-node__content">
+                  <span class="timeline-node__tag">CURRENT FRONTIER</span>
+                  <h4>Full-Stack, Decentralized AI &amp; Quantum</h4>
+                  <p>Building resilient web platforms, browser-side edge AI over IPFS, and Qiskit QAOA circuits.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        {{/* Module 02.C — Core Capability Matrix */}}
+        <article class="build-module bento-card bento-card--stack" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span>
+            <span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span>
+            <span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span>
+            <span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span>
+            <span class="crosshair crosshair--br">+</span>
+          </div>
+
+          <div class="module-chrome">
+            <span class="module-code">MOD-02.C // CAPABILITY_MATRIX</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+
+          <div class="module-body">
+            <div class="stack-columns">
+              <div class="stack-group">
+                <h3 class="stack-group__title"><span>01</span> AI &amp; Machine Learning</h3>
+                <ul class="chip-list">
+                  <li class="chip">Python</li>
+                  <li class="chip">TensorFlow.js</li>
+                  <li class="chip">Magenta.js</li>
+                  <li class="chip">Deep Learning</li>
+                  <li class="chip">Edge Inference</li>
+                </ul>
+              </div>
+              <div class="stack-group">
+                <h3 class="stack-group__title"><span>02</span> Full-Stack &amp; Backend</h3>
+                <ul class="chip-list">
+                  <li class="chip">Node.js</li>
+                  <li class="chip">React</li>
+                  <li class="chip">Serverless</li>
+                  <li class="chip">Web Workers</li>
+                  <li class="chip">Web Audio API</li>
+                </ul>
+              </div>
+              <div class="stack-group">
+                <h3 class="stack-group__title"><span>03</span> Web3 &amp; Decentralized</h3>
+                <ul class="chip-list">
+                  <li class="chip">IPFS</li>
+                  <li class="chip">Libp2p</li>
+                  <li class="chip">Solidity</li>
+                  <li class="chip">Smart Contracts</li>
+                  <li class="chip">Content Routing</li>
+                </ul>
+              </div>
+              <div class="stack-group">
+                <h3 class="stack-group__title"><span>04</span> Quantum &amp; Scientific</h3>
+                <ul class="chip-list">
+                  <li class="chip">IBM Qiskit</li>
+                  <li class="chip">QAOA Circuits</li>
+                  <li class="chip">NumPy</li>
+                  <li class="chip">COBYLA</li>
+                  <li class="chip">LaTeX</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {{/* ================================================================
+       STAGE 03 — LIVE SELF-BUILDING SYSTEM ARCHITECTURE (SCROLLYTELLING)
+       ================================================================ */}}
+  <section id="systems" class="stage stage--systems" data-stage="systems" aria-labelledby="heading-systems">
+    <div class="container">
+      <header class="stage-header" data-build="header">
+        <div class="stage-header__top">
+          <span class="stage-tag">03 // LIVE_ASSEMBLY</span>
+          <span class="stage-meter" data-stage-status>STANDBY</span>
+        </div>
+        <h2 id="heading-systems" class="stage-title">Watch the stack assemble as you scroll</h2>
+        <p class="stage-subtitle">Each layer of my engineering workflow builds directly on top of the previous one — scroll through the four phases or tap any tier to inspect the live blueprint.</p>
+        <div class="stage-rule" aria-hidden="true">
+          <span class="stage-rule__fill"></span>
+        </div>
+      </header>
+
+      <div class="systems-scrolly" data-systems-scrolly data-active-layer="1">
+        {{/* Sticky Live Architectural Schematic (pinned on desktop + compact-pinned on mobile) */}}
+        <div class="systems-canvas-wrap">
+          <div class="systems-canvas">
+            <div class="systems-canvas__bar">
+              <span class="systems-canvas__title">LIVE SCHEMATIC // TIER <strong id="active-layer-num">01</strong>/04</span>
+              <div class="layer-pills" role="tablist" aria-label="Architecture layers">
+                <button type="button" class="layer-pill is-active" data-layer-btn="1" role="tab" aria-selected="true">L1</button>
+                <button type="button" class="layer-pill" data-layer-btn="2" role="tab" aria-selected="false">L2</button>
+                <button type="button" class="layer-pill" data-layer-btn="3" role="tab" aria-selected="false">L3</button>
+                <button type="button" class="layer-pill" data-layer-btn="4" role="tab" aria-selected="false">L4</button>
+              </div>
+            </div>
+
+            <div class="systems-canvas__viewport">
+              <svg class="arch-svg" viewBox="0 0 560 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Self-constructing 4-layer engineering blueprint showing Full-Stack Core, Edge AI, Decentralized IPFS Mesh, and Quantum QAOA circuits">
+                <defs>
+                  <linearGradient id="slabCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.05"/>
+                  </linearGradient>
+                  <linearGradient id="slabIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0.06"/>
+                  </linearGradient>
+                  <linearGradient id="slabAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.06"/>
+                  </linearGradient>
+                  <linearGradient id="busGrad" x1="0" y1="340" x2="0" y2="55" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="55%" stop-color="#818cf8"/>
+                    <stop offset="100%" stop-color="#fbbf24"/>
+                  </linearGradient>
+                </defs>
+
+                {{/* Base Blueprint Reference Axes */}}
+                <g class="arch-base-grid" stroke="#334155" stroke-opacity="0.35" stroke-width="1">
+                  <path d="M50 350 L280 265 L510 350 L280 392 Z" stroke-dasharray="4 4"/>
+                  <line x1="280" y1="30" x2="280" y2="392" stroke-dasharray="2 6"/>
+                  <line x1="40" y1="350" x2="520" y2="350" stroke-opacity="0.18"/>
+                </g>
+
+                {{/* Vertical Inter-Tier Data Buses (draw upward as layers lock in) */}}
+                <g class="arch-buses">
+                  <line class="arch-bus arch-bus--2" x1="190" y1="312" x2="190" y2="246" stroke="url(#busGrad)" stroke-width="2" pathLength="1"/>
+                  <line class="arch-bus arch-bus--2" x1="370" y1="312" x2="370" y2="246" stroke="url(#busGrad)" stroke-width="2" pathLength="1"/>
+
+                  <line class="arch-bus arch-bus--3" x1="210" y1="234" x2="210" y2="168" stroke="url(#busGrad)" stroke-width="2" pathLength="1"/>
+                  <line class="arch-bus arch-bus--3" x1="350" y1="234" x2="350" y2="168" stroke="url(#busGrad)" stroke-width="2" pathLength="1"/>
+
+                  <line class="arch-bus arch-bus--4" x1="240" y1="154" x2="240" y2="92" stroke="url(#busGrad)" stroke-width="2" pathLength="1"/>
+                  <line class="arch-bus arch-bus--4" x1="320" y1="154" x2="320" y2="92" stroke="url(#busGrad)" stroke-width="2" pathLength="1"/>
+                </g>
+
+                {{/* TIER 1: Full-Stack & Serverless Foundation */}}
+                <g class="arch-tier arch-tier--1" data-svg-tier="1">
+                  <polygon class="tier-fill" points="280,278 486,326 280,374 74,326" fill="url(#slabCyan)"/>
+                  <polygon class="tier-stroke" points="280,278 486,326 280,374 74,326" stroke="#38bdf8" stroke-width="1.8" pathLength="1"/>
+                  <line class="tier-detail" x1="176" y1="302" x2="384" y2="350" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 3"/>
+                  <line class="tier-detail" x1="176" y1="350" x2="384" y2="302" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 3"/>
+                  <circle class="tier-node" cx="190" cy="326" r="5" fill="#070b14" stroke="#38bdf8" stroke-width="2"/>
+                  <circle class="tier-node" cx="280" cy="326" r="6" fill="#38bdf8"/>
+                  <circle class="tier-node" cx="370" cy="326" r="5" fill="#070b14" stroke="#38bdf8" stroke-width="2"/>
+                  <text class="tier-label" x="28" y="330" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">L1</text>
+                  <text class="tier-caption" x="496" y="330" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">CORE</text>
+                </g>
+
+                {{/* TIER 2: Intelligence & Edge AI Layer */}}
+                <g class="arch-tier arch-tier--2" data-svg-tier="2">
+                  <polygon class="tier-fill" points="280,202 464,246 280,290 96,246" fill="url(#slabCyan)"/>
+                  <polygon class="tier-stroke" points="280,202 464,246 280,290 96,246" stroke="#38bdf8" stroke-width="1.8" pathLength="1"/>
+                  {{/* Neural Graph Edges */}}
+                  <path class="tier-wire" d="M190 246 L250 226 L310 264 L370 246 M190 246 L250 264 L310 226 L370 246 M250 226 L310 226 M250 264 L310 264" stroke="#7dd3fc" stroke-width="1.3" pathLength="1"/>
+                  <circle class="tier-node" cx="190" cy="246" r="4.5" fill="#38bdf8"/>
+                  <circle class="tier-node" cx="250" cy="226" r="4" fill="#070b14" stroke="#7dd3fc" stroke-width="1.8"/>
+                  <circle class="tier-node" cx="250" cy="264" r="4" fill="#070b14" stroke="#7dd3fc" stroke-width="1.8"/>
+                  <circle class="tier-node" cx="310" cy="226" r="4" fill="#070b14" stroke="#7dd3fc" stroke-width="1.8"/>
+                  <circle class="tier-node" cx="310" cy="264" r="4" fill="#070b14" stroke="#7dd3fc" stroke-width="1.8"/>
+                  <circle class="tier-node" cx="370" cy="246" r="4.5" fill="#38bdf8"/>
+                  <text class="tier-label" x="28" y="250" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">L2</text>
+                  <text class="tier-caption" x="476" y="250" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">AI/ML</text>
+                </g>
+
+                {{/* TIER 3: Decentralized IPFS & Web3 Mesh */}}
+                <g class="arch-tier arch-tier--3" data-svg-tier="3">
+                  <polygon class="tier-fill" points="280,126 442,166 280,206 118,166" fill="url(#slabIndigo)"/>
+                  <polygon class="tier-stroke" points="280,126 442,166 280,206 118,166" stroke="#818cf8" stroke-width="1.8" pathLength="1"/>
+                  {{/* P2P Hex Mesh */}}
+                  <polygon class="tier-wire" points="280,142 342,156 342,176 280,190 218,176 218,156" stroke="#a5b4fc" stroke-width="1.4" pathLength="1"/>
+                  <line class="tier-wire" x1="218" y1="156" x2="342" y2="176" stroke="#818cf8" stroke-opacity="0.65" stroke-width="1.1" pathLength="1"/>
+                  <line class="tier-wire" x1="342" y1="156" x2="218" y2="176" stroke="#818cf8" stroke-opacity="0.65" stroke-width="1.1" pathLength="1"/>
+                  <circle class="tier-node" cx="280" cy="142" r="4" fill="#818cf8"/>
+                  <circle class="tier-node" cx="342" cy="156" r="4" fill="#070b14" stroke="#a5b4fc" stroke-width="1.8"/>
+                  <circle class="tier-node" cx="342" cy="176" r="4" fill="#070b14" stroke="#a5b4fc" stroke-width="1.8"/>
+                  <circle class="tier-node" cx="280" cy="190" r="4" fill="#818cf8"/>
+                  <circle class="tier-node" cx="218" cy="176" r="4" fill="#070b14" stroke="#a5b4fc" stroke-width="1.8"/>
+                  <circle class="tier-node" cx="218" cy="156" r="4" fill="#070b14" stroke="#a5b4fc" stroke-width="1.8"/>
+                  <text class="tier-label" x="28" y="170" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">L3</text>
+                  <text class="tier-caption" x="454" y="170" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">IPFS</text>
+                </g>
+
+                {{/* TIER 4: Quantum Horizon (QAOA Variational Circuit) */}}
+                <g class="arch-tier arch-tier--4" data-svg-tier="4">
+                  <polygon class="tier-fill" points="280,48 420,86 280,124 140,86" fill="url(#slabAmber)"/>
+                  <polygon class="tier-stroke" points="280,48 420,86 280,124 140,86" stroke="#fbbf24" stroke-width="1.8" pathLength="1"/>
+                  {{/* Quantum Circuit Wires & Gates */}}
+                  <line class="tier-wire" x1="205" y1="78" x2="355" y2="78" stroke="#fde68a" stroke-width="1.3" pathLength="1"/>
+                  <line class="tier-wire" x1="205" y1="94" x2="355" y2="94" stroke="#fde68a" stroke-width="1.3" pathLength="1"/>
+                  <line class="tier-wire" x1="258" y1="78" x2="258" y2="94" stroke="#fbbf24" stroke-width="1.5" pathLength="1"/>
+                  <rect class="tier-gate" x="222" y="70" width="18" height="16" rx="3" fill="#070b14" stroke="#fbbf24" stroke-width="1.5"/>
+                  <text x="231" y="81.5" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9">H</text>
+                  <circle class="tier-node" cx="258" cy="78" r="3.5" fill="#fbbf24"/>
+                  <circle class="tier-node" cx="258" cy="94" r="5" fill="#070b14" stroke="#fbbf24" stroke-width="1.5"/>
+                  <rect class="tier-gate" x="292" y="70" width="36" height="16" rx="3" fill="#070b14" stroke="#fbbf24" stroke-width="1.5"/>
+                  <text x="310" y="81.5" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="8.5">Rx(2β)</text>
+                  <rect class="tier-gate" x="292" y="86" width="36" height="16" rx="3" fill="#070b14" stroke="#fbbf24" stroke-width="1.5"/>
+                  <text x="310" y="97.5" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="8.5">Rz(γ)</text>
+                  <text class="tier-label" x="28" y="90" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">L4</text>
+                  <text class="tier-caption" x="434" y="90" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">QAOA</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="systems-canvas__footer">
+              <span class="canvas-readout" id="active-layer-readout">L1 // Clean Full-Stack &amp; Serverless Core</span>
+              <span class="canvas-signal" id="active-layer-signal">ASSEMBLED 1/4</span>
+            </div>
+          </div>
+        </div>
+
+        {{/* Scroll-Triggered Layer Narrative Cards */}}
+        <div class="systems-steps">
+          <article class="system-step is-active" data-layer-step="1" data-layer-label="L1 // Clean Full-Stack &amp; Serverless Core">
+            <div class="system-step__head">
+              <span class="system-step__num">LAYER 01</span>
+              <span class="system-step__tag">FOUNDATION</span>
+            </div>
+            <h3>Clean Architecture &amp; Serverless Backbone</h3>
+            <p>Every system begins with modular, maintainable foundations: low-latency APIs, static/edge pipelines, Web Workers for non-blocking execution, and clean code built to scale cleanly from prototype to production.</p>
+            <div class="system-step__chips">
+              <span>Node.js</span><span>React</span><span>Serverless</span><span>Web Workers</span>
+            </div>
+          </article>
+
+          <article class="system-step" data-layer-step="2" data-layer-label="L2 // Neural Models &amp; Edge AI Inference">
+            <div class="system-step__head">
+              <span class="system-step__num">LAYER 02</span>
+              <span class="system-step__tag">INTELLIGENCE</span>
+            </div>
+            <h3>Applied AI &amp; Browser-Native Inference</h3>
+            <p>Grounded in an M.Sc. in Artificial Intelligence (Cum Laude, UniPi), I integrate neural models directly where they deliver the most leverage — from recurrent generative music networks to edge-executed TensorFlow.js inference.</p>
+            <div class="system-step__chips">
+              <span>TensorFlow.js</span><span>Magenta.js</span><span>Python</span><span>Edge AI</span>
+            </div>
+          </article>
+
+          <article class="system-step" data-layer-step="3" data-layer-label="L3 // Decentralized IPFS &amp; Web3 Mesh">
+            <div class="system-step__head">
+              <span class="system-step__num">LAYER 03</span>
+              <span class="system-step__tag">RESILIENCE</span>
+            </div>
+            <h3>Decentralized Storage &amp; Verifiable Compute</h3>
+            <p>Removing single points of failure by pairing content-addressed IPFS weight sharding, Libp2p peer discovery, and Solidity coordination contracts — unlocking censorship-resistant AI at a fraction of cloud GPU cost.</p>
+            <div class="system-step__chips">
+              <span>IPFS</span><span>Libp2p</span><span>Solidity</span><span>Ethereum / Polygon</span>
+            </div>
+          </article>
+
+          <article class="system-step" data-layer-step="4" data-layer-label="L4 // Quantum Variational Circuits (QAOA)">
+            <div class="system-step__head">
+              <span class="system-step__num">LAYER 04</span>
+              <span class="system-step__tag">FRONTIER</span>
+            </div>
+            <h3>Quantum Optimization on NISQ Hardware</h3>
+            <p>Investigating next-generation computation by implementing QAOA variational circuits in IBM Qiskit, benchmarking Max-Cut convergence across QASM simulators and real superconducting quantum processors (IBM Osaka).</p>
+            <div class="system-step__chips">
+              <span>Qiskit</span><span>QAOA</span><span>COBYLA</span><span>IBM Quantum</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* ================================================================
+       STAGE 04 — SELECTED PROJECTS // CASE_STUDIES
+       ================================================================ */}}
+  <section id="projects" class="stage stage--projects" data-stage="projects" aria-labelledby="heading-projects">
+    <div class="container">
+      <header class="stage-header" data-build="header">
+        <div class="stage-header__top">
+          <span class="stage-tag">04 // CASE_STUDIES</span>
+          <span class="stage-meter" data-stage-status>STANDBY</span>
+        </div>
+        <div class="stage-header__row">
+          <div>
+            <h2 id="heading-projects" class="stage-title">Selected engineering projects</h2>
+            <p class="stage-subtitle">Structured with the S.T.A.R. framework — inspect each architecture directly in-page or open the full technical deep dive.</p>
+          </div>
+          <a href="/projects/" class="btn btn--ghost">
+            <span>All Projects</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <div class="stage-rule" aria-hidden="true">
+          <span class="stage-rule__fill"></span>
+        </div>
+      </header>
+
+      <div class="projects-list">
+        {{ $projects := (where .Site.RegularPages "Section" "projects").ByWeight }}
+        {{ range $idx, $project := first 3 $projects }}
+        <article class="build-module project-blueprint" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span>
+            <span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span>
+            <span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span>
+            <span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span>
+            <span class="crosshair crosshair--br">+</span>
+          </div>
+
+          <div class="module-chrome">
+            <span class="module-code">PRJ-0{{ add $idx 1 }} // {{ ($project.Params.category | default "ENGINEERING") | upper }}</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+
+          <div class="project-blueprint__body">
+            <div class="project-blueprint__main">
+              <div class="project-blueprint__meta">
+                {{ with $project.Params.year }}
+                <span class="meta-pill">{{ . }}</span>
+                {{ end }}
+                {{ with $project.Params.impact }}
+                <span class="meta-pill meta-pill--accent">{{ . }}</span>
+                {{ end }}
+              </div>
+
+              <h3 class="project-blueprint__title">
+                <a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a>
+              </h3>
+
+              <p class="project-blueprint__desc">{{ $project.Description | default ($project.Summary | plainify | truncate 160) }}</p>
+
+              <ul class="chip-list" aria-label="Tech stack">
+                {{ range $project.Params.tech_stack }}
+                <li class="chip">{{ . }}</li>
+                {{ end }}
+              </ul>
+            </div>
+
+            <div class="project-blueprint__actions">
+              {{ if $project.Params.star }}
+              <button type="button" class="btn btn--outline btn--sm" data-star-toggle aria-expanded="false" aria-controls="star-drawer-{{ $idx }}">
+                <span>Inspect S.T.A.R. Brief</span>
+                <span class="btn__chevron" aria-hidden="true">+</span>
+              </button>
+              {{ end }}
+              <a href="{{ $project.RelPermalink }}" class="btn btn--primary btn--sm">
+                <span>Full Case Study</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          {{ with $project.Params.star }}
+          <div class="star-drawer" id="star-drawer-{{ $idx }}" hidden>
+            <div class="star-drawer__grid">
+              <div class="star-cell">
+                <span class="star-cell__label">01 // SITUATION</span>
+                <p>{{ .situation }}</p>
+              </div>
+              <div class="star-cell">
+                <span class="star-cell__label">02 // TASK</span>
+                <p>{{ .task }}</p>
+              </div>
+              <div class="star-cell">
+                <span class="star-cell__label">03 // ACTION</span>
+                <p>{{ .action }}</p>
+              </div>
+              <div class="star-cell star-cell--result">
+                <span class="star-cell__label">04 // RESULT</span>
+                <p>{{ .result }}</p>
+              </div>
+            </div>
+          </div>
+          {{ end }}
+        </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* ================================================================
+       STAGE 05 — FRONTIER LAB // CURRENTLY EXPLORING
+       ================================================================ */}}
+  {{ if .Site.Params.learning.active }}
+  <section id="frontier" class="stage stage--frontier" data-stage="frontier" aria-labelledby="heading-frontier">
+    <div class="container">
+      <header class="stage-header" data-build="header">
+        <div class="stage-header__top">
+          <span class="stage-tag">05 // FRONTIER_LAB</span>
+          <span class="stage-meter" data-stage-status>STANDBY</span>
+        </div>
+        <h2 id="heading-frontier" class="stage-title">{{ .Site.Params.learning.label }}: <span class="text-accent">{{ .Site.Params.learning.tech }}</span></h2>
+        <div class="stage-rule" aria-hidden="true">
+          <span class="stage-rule__fill"></span>
+        </div>
+      </header>
+
+      <div class="frontier-grid">
+        <article class="build-module frontier-card" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span>
+            <span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span>
+            <span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span>
+            <span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span>
+            <span class="crosshair crosshair--br">+</span>
+          </div>
+          <div class="module-chrome">
+            <span class="module-code">LAB-A // DECENTRALIZED_AI</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+          <div class="frontier-card__body">
+            <div class="mini-schematic" aria-hidden="true">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="draw-path" d="M36 48 L112 22 L208 22 L284 48 L208 74 L112 74 Z" stroke="#818cf8" stroke-width="1.5" pathLength="1"/>
+                <path class="draw-path" d="M112 22 L208 74 M208 22 L112 74 M36 48 L284 48" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2" pathLength="1"/>
+                <circle cx="36" cy="48" r="5" fill="#070b14" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="112" cy="22" r="4.5" fill="#818cf8"/>
+                <circle cx="208" cy="22" r="4.5" fill="#070b14" stroke="#818cf8" stroke-width="2"/>
+                <circle cx="284" cy="48" r="5" fill="#38bdf8"/>
+                <circle cx="208" cy="74" r="4.5" fill="#818cf8"/>
+                <circle cx="112" cy="74" r="4.5" fill="#070b14" stroke="#818cf8" stroke-width="2"/>
+                <text x="160" y="92" text-anchor="middle" fill="#7c93b5" font-family="JetBrains Mono, monospace" font-size="9">IPFS SHARD ROUTING · LIBP2P · EDGE WORKER</text>
+              </svg>
+            </div>
+            <h3>Decentralized AI over IPFS</h3>
+            <p>Exploring peer-to-peer distribution of sharded neural network weights, immutable CID model registries, and browser-native execution that keeps compute resilient and accessible.</p>
+          </div>
+        </article>
+
+        <article class="build-module frontier-card" data-build="module">
+          <div class="module-frame" aria-hidden="true">
+            <span class="edge edge--top"></span>
+            <span class="edge edge--right"></span>
+            <span class="edge edge--bottom"></span>
+            <span class="edge edge--left"></span>
+            <span class="crosshair crosshair--tl">+</span>
+            <span class="crosshair crosshair--tr">+</span>
+            <span class="crosshair crosshair--bl">+</span>
+            <span class="crosshair crosshair--br">+</span>
+          </div>
+          <div class="module-chrome">
+            <span class="module-code">LAB-B // QUANTUM_NISQ</span>
+            <span class="module-badge" data-module-status>DRAFTING</span>
+          </div>
+          <div class="frontier-card__body">
+            <div class="mini-schematic" aria-hidden="true">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line class="draw-path" x1="28" y1="26" x2="292" y2="26" stroke="#64748b" stroke-width="1.2" pathLength="1"/>
+                <line class="draw-path" x1="28" y1="52" x2="292" y2="52" stroke="#64748b" stroke-width="1.2" pathLength="1"/>
+                <line class="draw-path" x1="126" y1="26" x2="126" y2="52" stroke="#fbbf24" stroke-width="1.6" pathLength="1"/>
+                <rect x="64" y="16" width="24" height="20" rx="4" fill="#070b14" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="76" y="30" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10">H</text>
+                <rect x="64" y="42" width="24" height="20" rx="4" fill="#070b14" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="76" y="56" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10">H</text>
+                <circle cx="126" cy="26" r="4" fill="#fbbf24"/>
+                <circle cx="126" cy="52" r="6" fill="#070b14" stroke="#fbbf24" stroke-width="1.6"/>
+                <rect x="168" y="16" width="46" height="20" rx="4" fill="#070b14" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="191" y="30" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9">Rx(2β)</text>
+                <rect x="168" y="42" width="46" height="20" rx="4" fill="#070b14" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="191" y="56" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="9">Rz(γ)</text>
+                <rect x="242" y="16" width="26" height="20" rx="4" fill="#070b14" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="255" y="30" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="9">M</text>
+                <rect x="242" y="42" width="26" height="20" rx="4" fill="#070b14" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="255" y="56" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="9">M</text>
+                <text x="160" y="92" text-anchor="middle" fill="#7c93b5" font-family="JetBrains Mono, monospace" font-size="9">QISKIT · VARIATIONAL ANSATZ (p=3) · COBYLA</text>
+              </svg>
+            </div>
+            <h3>Quantum Combinatorial Optimization</h3>
+            <p>Benchmarking hybrid quantum-classical algorithms (QAOA) against classical heuristics on real NISQ processors, with a focus on circuit depth efficiency and noise resilience.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ================================================================
+       STAGE 06 — CONTACT // DEPLOY.READY
+       ================================================================ */}}
+  <section id="contact" class="stage stage--contact" data-stage="contact" aria-labelledby="heading-contact">
+    <div class="container">
+      <header class="stage-header" data-build="header">
+        <div class="stage-header__top">
+          <span class="stage-tag">06 // DEPLOY_CONNECT</span>
+          <span class="stage-meter" data-stage-status>STANDBY</span>
+        </div>
+        <h2 id="heading-contact" class="stage-title">Architecture compiled. Let's build together.</h2>
+        <div class="stage-rule" aria-hidden="true">
+          <span class="stage-rule__fill"></span>
+        </div>
+      </header>
+
+      <div class="build-module contact-blueprint" data-build="module">
+        <div class="module-frame" aria-hidden="true">
+          <span class="edge edge--top"></span>
+          <span class="edge edge--right"></span>
+          <span class="edge edge--bottom"></span>
+          <span class="edge edge--left"></span>
+          <span class="crosshair crosshair--tl">+</span>
+          <span class="crosshair crosshair--tr">+</span>
+          <span class="crosshair crosshair--bl">+</span>
+          <span class="crosshair crosshair--br">+</span>
+        </div>
+
+        <div class="module-chrome">
+          <span class="module-code">MOD-06 // DIRECT_CHANNEL</span>
+          <span class="module-badge" data-module-status>DRAFTING</span>
+        </div>
+
+        <div class="contact-blueprint__grid">
+          <div class="contact-blueprint__lead">
+            <p class="contact-cta">{{ .Site.Params.contact.cta_text }}</p>
+            <div class="email-terminal">
+              <div class="email-terminal__label">DIRECT EMAIL</div>
+              <a href="mailto:{{ .Site.Params.contact.email }}" class="email-terminal__address">{{ .Site.Params.contact.email }}</a>
+              <div class="email-terminal__actions">
+                <a href="mailto:{{ .Site.Params.contact.email }}" class="btn btn--primary btn--sm">
+                  <span>Send Email</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+                <button type="button" class="btn btn--outline btn--sm" data-copy-email="{{ .Site.Params.contact.email }}">
+                  <span data-copy-label>Copy Address</span>
+                </button>
+              </div>
+              <span class="sr-only" role="status" aria-live="polite" id="copy-feedback"></span>
+            </div>
+          </div>
+
+          <div class="contact-blueprint__socials">
+            <div class="socials-heading">NETWORK ENDPOINTS</div>
+            <div class="social-cards">
+              {{ range .Site.Params.social }}
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="social-card">
+                <span class="social-card__icon" aria-hidden="true">
+                  {{ $icon := resources.Get (printf "icons/%s.svg" .icon) }}
+                  {{ if $icon }}{{ $icon.Content | safeHTML }}{{ else }}&nearr;{{ end }}
+                </span>
+                <span class="social-card__meta">
+                  <span class="social-card__name">{{ .name }}</span>
+                  {{ with .handle }}<span class="social-card__handle">{{ . }}</span>{{ end }}
+                </span>
+                <span class="social-card__arrow" aria-hidden="true">&nearr;</span>
+              </a>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
 {{ end }}

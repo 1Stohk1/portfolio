@@ -1,49 +1,167 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default " it" }}">
-
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ block "title" . }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.profile.name }}{{ end }}{{ end }}</title>
 
-  <meta name="description" content="{{ .Params.description | default .Site.Params.description }}">
+  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
   <meta name="author" content="{{ .Site.Params.author }}">
+  <meta name="theme-color" content="#070b14">
 
+  {{/* OpenGraph & Social Meta */}}
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.profile.name }}{{ end }}">
+  <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with .Site.Params.og_image }}
+  <meta property="og:image" content="{{ . | absURL }}">
+  {{ end }}
+  <meta name="twitter:card" content="summary_large_image">
+
+  {{/* Preserved Google Search Console verification */}}
   <meta name="google-site-verification" content="xDxyyirb6F8vjgwsu88OJNlYrgu58FD_EVt8Q1jXYFA">
 
-  {{/* --- SCSS PIPELINE --- */}}
-  {{/* Hugo cercherà assets/scss/main.scss */}}
-  {{ $options := dict "targetPath" "css/style.css" "outputStyle" "compressed" "enableSourceMap" true }}
-  {{ $style := resources.Get "scss/main.scss" | toCSS $options | minify | fingerprint }}
+  {{/* Minimal inline SVG favicon */}}
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-dasharray='8 4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23f1f5f9'%3ECP%3C/text%3E%3C/svg%3E">
+
+  {{/* Enable JS-enhanced construction before first paint */}}
+  <script>
+    (function(){
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('reduced-motion');
+      }
+    })();
+  </script>
+
+  {{/* Typography */}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  {{/* Hugo Pipes Native CSS Pipeline (works across all Hugo standard & extended versions) */}}
+  {{ $style := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 </head>
+<body class="{{ if .IsHome }}is-home{{ else }}is-inner{{ end }}">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<body>
-  <div class="background"></div>
+  {{/* Persistent Architectural Blueprint Grid Backdrop */}}
+  <div class="blueprint-backdrop" aria-hidden="true">
+    <div class="blueprint-backdrop__grid"></div>
+    <div class="blueprint-backdrop__glow blueprint-backdrop__glow--cyan"></div>
+    <div class="blueprint-backdrop__glow blueprint-backdrop__glow--amber"></div>
+  </div>
 
-  <header class="site-header">
-    <nav class="container">
-      <a href="/" class="logo">{{ .Site.Title }}</a>
-      <div class="nav-links">
-        {{ range .Site.Menus.main }}
-        <a href="{{ .URL }}" {{ if hasPrefix .URL "http" }}target="_blank" rel="noopener noreferrer" {{ end }}
-          class="nav-item">
-          {{ .Pre | safeHTML }} {{ .Name }}
+  {{/* Fixed Precision Header + Live Build Telemetry */}}
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner container">
+      <a href="/" class="brand" aria-label="{{ .Site.Params.profile.name }} — Home">
+        <span class="brand__mark" aria-hidden="true">
+          <span class="brand__bracket">[</span>{{ .Site.Params.brand | default "CP" }}<span class="brand__bracket">]</span>
+        </span>
+        <span class="brand__name">{{ .Site.Params.profile.name }}</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        {{ range $index, $item := .Site.Menus.main }}
+        <a href="{{ $item.URL }}" class="nav-link" data-nav-target="{{ $item.Identifier }}">
+          <span class="nav-link__idx">0{{ add $index 1 }}</span>
+          <span class="nav-link__label">{{ $item.Name }}</span>
         </a>
         {{ end }}
+      </nav>
+
+      <div class="header-controls">
+        <div class="build-hud" role="status" aria-live="off" title="Page scroll construction progress">
+          <span class="build-hud__led" aria-hidden="true"></span>
+          <span class="build-hud__label">BUILD</span>
+          <span class="build-hud__value" id="build-percent">00%</span>
+        </div>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
       </div>
-    </nav>
+    </div>
+
+    {{/* Live Scroll Progress Rail */}}
+    <div class="header-progress" aria-hidden="true">
+      <div class="header-progress__fill" id="header-progress-fill"></div>
+    </div>
+
+    {{/* Responsive Mobile Drawer */}}
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav container" aria-label="Mobile navigation">
+        {{ range $index, $item := .Site.Menus.main }}
+        <a href="{{ $item.URL }}" class="mobile-drawer__link" data-nav-target="{{ $item.Identifier }}">
+          <span class="mobile-drawer__idx">0{{ add $index 1 }}</span>
+          <span>{{ $item.Name }}</span>
+          <span class="mobile-drawer__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        {{ end }}
+        <div class="mobile-drawer__footer">
+          <a href="mailto:{{ .Site.Params.contact.email }}" class="mobile-drawer__email">{{ .Site.Params.contact.email }}</a>
+          <div class="mobile-drawer__socials">
+            {{ range .Site.Params.social }}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="mobile-drawer__social" aria-label="{{ .name }}">
+              {{ $icon := resources.Get (printf "icons/%s.svg" .icon) }}
+              {{ if $icon }}{{ $icon.Content | safeHTML }}{{ else }}{{ .name }}{{ end }}
+            </a>
+            {{ end }}
+          </div>
+        </div>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    {{/* Qui viene iniettato il contenuto di index.html o delle altre pagine */}}
+  {{/* Continuous Scroll-Drawn Vertical Blueprint Spine (Desktop Rail) */}}
+  {{ if .IsHome }}
+  <aside class="blueprint-spine" aria-hidden="true">
+    <div class="blueprint-spine__track">
+      <div class="blueprint-spine__fill" id="spine-fill"></div>
+    </div>
+    <ol class="blueprint-spine__nodes">
+      <li class="spine-node is-active" data-spine-target="hero" title="01 Identity"><span>01</span></li>
+      <li class="spine-node" data-spine-target="core" title="02 Profile"><span>02</span></li>
+      <li class="spine-node" data-spine-target="systems" title="03 Systems"><span>03</span></li>
+      <li class="spine-node" data-spine-target="projects" title="04 Projects"><span>04</span></li>
+      <li class="spine-node" data-spine-target="frontier" title="05 Frontier"><span>05</span></li>
+      <li class="spine-node" data-spine-target="contact" title="06 Contact"><span>06</span></li>
+    </ol>
+  </aside>
+  {{ end }}
+
+  <main id="main-content" class="site-main">
     {{ block "main" . }}{{ end }}
   </main>
 
-  <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #eee;">
-    <p>&copy; {{ now.Format "2006" }} {{ .Site.Params.profile.name }}. {{ .Site.Params.profile.location }}</p>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <span class="site-footer__brand">[{{ .Site.Params.brand | default "CP" }}] {{ .Site.Params.profile.name }}</span>
+        <span class="site-footer__sep" aria-hidden="true">/</span>
+        <span>{{ .Site.Params.profile.location }}</span>
+        <span class="site-footer__sep" aria-hidden="true">/</span>
+        <span>&copy; {{ now.Format "2006" }}</span>
+      </div>
+      <div class="site-footer__right">
+        <span class="site-footer__status" id="footer-build-status">READY</span>
+        <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">
+          <span>Top</span>
+          <span aria-hidden="true">&uarr;</span>
+        </a>
+      </div>
+    </div>
   </footer>
 
+  {{/* Scroll-Construction Engine */}}
+  {{ $js := resources.Get "js/builder.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>
-
 </html>

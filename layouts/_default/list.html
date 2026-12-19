@@ -1,13 +1,63 @@
 {{ define "main" }}
-<div class="container">
-    <h1>{{ .Title }}</h1>
-    <div class="list-grid">
-        {{ range .Pages }}
-        <article style="margin-bottom: 2rem;">
-            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-            <p>{{ .Summary }}</p>
-        </article>
-        {{ end }}
+<section id="top" class="archive-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
+
+    <header class="archive-hero hero-boot" style="--boot-delay: 0.06s">
+      <span class="spec-code">ARCHIVE // ALL_PROJECTS</span>
+      <h1 class="archive-hero__title">{{ .Title }}</h1>
+      {{ with .Description }}
+      <p class="archive-hero__desc">{{ . }}</p>
+      {{ end }}
+    </header>
+
+    <div class="projects-list">
+      {{ range $idx, $page := .Pages.ByWeight }}
+      <article class="build-module project-blueprint" data-build="module">
+        <div class="module-frame" aria-hidden="true">
+          <span class="edge edge--top"></span>
+          <span class="edge edge--right"></span>
+          <span class="edge edge--bottom"></span>
+          <span class="edge edge--left"></span>
+          <span class="crosshair crosshair--tl">+</span>
+          <span class="crosshair crosshair--tr">+</span>
+          <span class="crosshair crosshair--bl">+</span>
+          <span class="crosshair crosshair--br">+</span>
+        </div>
+        <div class="module-chrome">
+          <span class="module-code">PRJ-0{{ add $idx 1 }} // {{ ($page.Params.category | default "ENGINEERING") | upper }}</span>
+          <span class="module-badge" data-module-status>DRAFTING</span>
+        </div>
+        <div class="project-blueprint__body">
+          <div class="project-blueprint__main">
+            <div class="project-blueprint__meta">
+              {{ with $page.Params.year }}<span class="meta-pill">{{ . }}</span>{{ end }}
+              {{ with $page.Params.impact }}<span class="meta-pill meta-pill--accent">{{ . }}</span>{{ end }}
+            </div>
+            <h2 class="project-blueprint__title">
+              <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+            </h2>
+            <p class="project-blueprint__desc">{{ $page.Description | default ($page.Summary | plainify | truncate 160) }}</p>
+            {{ with $page.Params.tech_stack }}
+            <ul class="chip-list" aria-label="Tech stack">
+              {{ range . }}<li class="chip">{{ . }}</li>{{ end }}
+            </ul>
+            {{ end }}
+          </div>
+          <div class="project-blueprint__actions">
+            <a href="{{ $page.RelPermalink }}" class="btn btn--primary btn--sm">
+              <span>Full Case Study</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </article>
+      {{ end }}
     </div>
-</div>
+  </div>
+</section>
 {{ end }}

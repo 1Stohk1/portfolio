@@ -3,26 +3,31 @@ title = 'Generative Lo-Fi Station'
 date = 2025-05-10T10:00:00+01:00
 draft = false
 featured = false
-description = "Radio web infinita generata in tempo reale da reti neurali ricorrenti (RNN)."
+weight = 3
+category = "Generative AI & Audio"
+year = "2025"
+impact = "Zero-server real-time synth"
+description = "An endless browser-native Lo-Fi web radio synthesizing original music streams in real time with recurrent neural networks."
 
 # Tech Stack & Links
 tech_stack = ["Web Audio API", "Magenta.js", "React", "Node.js"]
-live_url = "https://tuo-lofi-radio.app"
-github_repo_url = "https://github.com/iltuouser/generative-music-web"
+# Replace with your live app and repository URLs when published:
+live_url = ""
+github_repo_url = ""
 featured_image = ""
 
 # S.T.A.R. Method
 [star]
-  situation = "La maggior parte della musica generativa manca di 'feeling' umano e struttura a lungo termine, risultando ripetitiva o caotica. Volevo creare uno strumento per il deep work che fosse sempre nuovo ma coerente."
-  task = "Sviluppare una web app in grado di generare stream audio infiniti in stile Lo-Fi Hip Hop direttamente nel browser, senza dipendere da file MP3 pre-registrati."
-  action = "Vorrei utilizzare **Magenta.js** (basato su TensorFlow) pre-addestrando una rete RNN (MusicRNN) su un dataset di progressioni jazz. Vorrei costruire un sintetizzatore personalizzato usando la **Web Audio API** per convertire i dati MIDI generati in suoni caldi e analogici, applicando filtri low-pass e noise injection dinamico."
-  result = "La 'stazione' genera tracce uniche infinite. Il carico server è quasi nullo poiché la generazione avviene client-side. Vorrei ottenere ottimo feedback dalla community di sviluppatori per l'uso innovativo dell'Audio Context."
+  situation = "Most generative music systems lack human warmth and long-range musical phrasing, drifting into either sterile repetition or chaos. The goal was a deep-work companion that stays coherent yet continuously novel."
+  task = "Design a web application capable of generating endless Lo-Fi Hip Hop audio streams directly inside the browser without relying on pre-recorded MP3 loops."
+  action = "Designed an architecture combining Magenta.js (TensorFlow-powered MusicRNN) trained on jazz chord progressions with a custom Web Audio API synthesizer converting generated MIDI sequences into warm analog-style textures via low-pass filtering and subtle vinyl noise injection."
+  result = "Generates infinite unique compositions entirely client-side with near-zero server load, showcasing real-time neural inference paired with low-latency browser audio synthesis."
 +++
 
-## Architettura Audio
+## Audio Graph Architecture
 
-Il core dell'applicazione non usa file audio statici, ma sintetizza tutto in tempo reale.
-Il grafo audio include:
-1.  **Oscillatori**: Onde sinusoidali e triangolari per i pad.
-2.  **ConvolverNode**: Per applicare riverberi a impulsi reali.
-3.  **GainNode dinamico**: Per simulare l'effetto "sidechain compression" tipico del Lo-Fi quando colpisce la cassa (kick).
+Rather than streaming static audio files, the engine synthesizes every voice live inside the browser's `AudioContext`:
+
+1. **Oscillators**: Blended sine and triangle waves shaping warm harmonic pads and Rhodes-like chords.
+2. **ConvolverNode**: Real impulse-response convolution reverb for room depth and atmosphere.
+3. **Dynamic GainNode**: Envelope-driven gain ducking to recreate signature Lo-Fi sidechain compression whenever the kick drum hits.

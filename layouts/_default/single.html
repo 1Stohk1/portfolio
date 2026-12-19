@@ -1,16 +1,30 @@
 {{ define "main" }}
-<article class="container">
-    <header>
-        <h1>{{ .Title }}</h1>
-        <div class="meta">
-            {{ if .Params.tech_stack }}
-            <strong>Stack:</strong> {{ delimit .Params.tech_stack ", " }}
-            {{ end }}
-        </div>
+<article id="top" class="project-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
+
+    <header class="project-hero hero-boot" style="--boot-delay: 0.06s">
+      <h1 class="project-hero__title">{{ .Title }}</h1>
+      {{ with .Params.tech_stack }}
+      <ul class="chip-list" aria-label="Tech stack">
+        {{ range . }}<li class="chip">{{ . }}</li>{{ end }}
+      </ul>
+      {{ end }}
     </header>
 
-    <div class="content" style="margin-top: 2rem;">
+    <div class="build-module prose-card" data-build="module">
+      <div class="module-frame" aria-hidden="true">
+        <span class="edge edge--top"></span><span class="edge edge--right"></span>
+        <span class="edge edge--bottom"></span><span class="edge edge--left"></span>
+      </div>
+      <div class="module-body rich-prose">
         {{ .Content }}
+      </div>
     </div>
+  </div>
 </article>
 {{ end }}

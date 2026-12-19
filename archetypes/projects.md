@@ -3,22 +3,26 @@ title = '{{ replace .Name "-" " " | title }}'
 date = {{ .Date }}
 draft = true
 featured = false
-description = "Breve descrizione del progetto per le card."
+weight = 10
+category = "Engineering"
+year = "{{ now.Format "2006" }}"
+impact = "Key measurable outcome"
+description = "Concise one-line project summary for blueprint cards."
 
 # Tech Stack & Links
-tech_stack = ["Hugo", "SCSS"] # Example: ["React", "Node.js", "MongoDB"]
+tech_stack = ["Python", "TypeScript"]
 live_url = ""
 github_repo_url = ""
-featured_image = "" # Path relative to assets or static, e.g., "/images/projects/project-1.jpg"
+featured_image = ""
 
-# S.T.A.R. Method (Crucial for displaying competency)
+# S.T.A.R. Method
 [star]
-  situation = "Descrivi il contesto, il problema o l'opportunità iniziale."
-  task = "Qual era il tuo obiettivo specifico? Cosa dovevi realizzare?"
-  action = "Cosa hai fatto? Descrivi il tuo contributo tecnico, le decisioni architetturali e lo stack utilizzato."
-  result = "Qual è stato l'esito? Cita metriche, miglioramenti di performance o feedback degli utenti."
+  situation = "Describe the context, technical constraint, or initial opportunity."
+  task = "What was the specific engineering objective?"
+  action = "Detail your architecture decisions, implementation, and core technologies."
+  result = "Summarize measurable outcomes, benchmarks, or adoption impact."
 +++
 
-<!-- Content here will be rendered below the STAR summary -->
-## Approfondimento Tecnico
-Qui puoi espandere ulteriormente i dettagli tecnici, inserire snippet di codice o diagrammi.
+## Technical Deep Dive
+
+Expand here with architecture notes, diagrams, benchmarks, or code snippets.

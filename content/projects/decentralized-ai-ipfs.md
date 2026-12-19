@@ -1,30 +1,36 @@
 +++
-title = 'Decentralized AI Inference su IPFS'
+title = 'Decentralized AI Inference on IPFS'
 date = 2025-11-15T10:00:00+01:00
 draft = false
 featured = true
-description = "Architettura per l'esecuzione distribuita di modelli ML usando IPFS per lo storage e Smart Contracts per la validazione."
+weight = 1
+category = "Web3 & Edge AI"
+year = "2025"
+impact = "90% lower infra cost"
+description = "Distributed ML inference architecture combining IPFS content-addressed model storage, Solidity validation contracts, and browser-side execution."
 
 # Tech Stack & Links
 tech_stack = ["IPFS", "Solidity", "TensorFlow.js", "Libp2p"]
-live_url = "https://tuo-demo-ipfs.com" # (Esempio)
-github_repo_url = "https://github.com/iltuouser/ipfs-ai-inference"
-featured_image = "" 
+# Replace with your live demo and repository URLs when published:
+live_url = ""
+github_repo_url = ""
+featured_image = ""
 
 # S.T.A.R. Method
 [star]
-  situation = "L'inferenza AI centralizzata soffre di due problemi critici: single-point-of-failure e censura dei modelli. I costi di API per modelli LLM stanno inoltre centralizzando il potere computazionale."
-  task = "Progettare un'architettura DApp proof-of-concept che permettesse l'hosting decentralizzato dei pesi del modello e l'inferenza verificabile client-side."
-  action = "Ho sviluppato un sistema dove i pesi del modello (sharded) sono caricati su IPFS per garantirne l'immutabilità. Ho scritto Smart Contracts in Solidity per gestire un marketplace di potenza computazionale e utilizzato TensorFlow.js per eseguire l'inferenza direttamente nel browser del client (Edge Computing), eliminando la necessità di backend costosi."
-  result = "Il prototipo dimostra una riduzione dei costi infrastrutturali del 90% rispetto a soluzioni cloud standard e garantisce la disponibilità del modello anche in caso di downtime dei server centrali."
+  situation = "Centralized AI inference suffers from two structural vulnerabilities: single points of failure and model censorship. Rising API costs for foundation models are also concentrating compute power in a handful of providers."
+  task = "Design a proof-of-concept DApp architecture enabling decentralized hosting of model weights alongside verifiable client-side inference."
+  action = "Architected a pipeline where sharded model weights are pinned to IPFS to guarantee immutability and content integrity. Authored Solidity smart contracts to coordinate a compute marketplace and leveraged TensorFlow.js to execute inference directly inside the client browser (Edge Computing), removing expensive centralized GPU backends."
+  result = "The prototype demonstrated up to a 90% reduction in infrastructure costs compared to standard cloud deployments while preserving model availability even during central server outages."
 +++
 
-## Approfondimento Tecnico
+## Technical Deep Dive
 
-### Architettura del Nodo
-Il sistema utilizza **Libp2p** per la discovery dei peer. Quando un client richiede un'inferenza:
-1.  L'hash del modello viene recuperato dalla blockchain (Ethereum/Polygon testnet).
-2.  I chunk del modello vengono scaricati da **IPFS** in parallelo.
-3.  L'assemblaggio avviene in un Web Worker per non bloccare il thread principale della UI.
+### Node & Execution Architecture
+The network relies on **Libp2p** for peer discovery and content routing. Whenever a client requests inference:
 
-> "La decentralizzazione non è solo politica, è una necessità di resilienza architetturale."
+1. **On-Chain Registry Lookup**: The cryptographic content hash (CID) of the target model is resolved from an Ethereum / Polygon testnet smart contract.
+2. **Parallel Shard Retrieval**: Sharded model chunks are fetched concurrently from distributed **IPFS** peers.
+3. **Non-Blocking Edge Execution**: Weights are reassembled and executed inside a dedicated **Web Worker** using TensorFlow.js so the main UI thread remains responsive.
+
+> "Decentralization isn't just ideological — it is a requirement for architectural resilience."
